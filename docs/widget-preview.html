@@ -1,0 +1,77 @@
+<title>Widget mockup</title>
+<style>
+  body{margin:0;font:14px -apple-system,"Segoe UI",Roboto,sans-serif;background:#2b2f31;padding:22px;
+       display:grid;gap:22px;grid-template-columns:1fr 1fr}
+  .pane{border-radius:14px;padding:18px;display:grid;gap:16px;align-content:start}
+  .light{background:#c9d3cf}
+  .dark{background:#0a0f0d}
+  .cap{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+  .light .cap{color:#101816} .dark .cap{color:#eaf2ef}
+
+  /* mirrors res/layout/widget_next.xml + widget_today.xml */
+  .w{border-radius:20px;padding:14px;font-family:Roboto,"Segoe UI",sans-serif}
+  .light .w{background:#fff} .dark .w{background:#141d1a}
+  .light .w{--ink:#101816;--dim:#6b7b76;--acc:#1f9d76;--line:#dfe5e3}
+  .dark  .w{--ink:#eaf2ef;--dim:#8fa39e;--acc:#35bc91;--line:#20302c}
+
+  .next{width:172px}
+  .next .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--dim)}
+  .next .nm{font-size:22px;font-weight:700;color:var(--acc);margin-top:3px;line-height:1.15}
+  .next .tm{font-size:16px;color:var(--ink)}
+  .next .sb{font-size:11px;color:var(--dim);margin-top:2px}
+
+  .today{width:100%}
+  .today .hd{display:flex;align-items:baseline}
+  .today .hd b{flex:1;font-size:12px;font-weight:700;color:var(--ink)}
+  .today .hd i{font-style:normal;font-size:11px;color:var(--dim)}
+  .today hr{border:0;border-top:1px solid var(--line);margin:9px 0 0}
+  .today .row{display:flex;margin-top:10px}
+  .today .c{flex:1;text-align:center}
+  .today .c u{display:block;text-decoration:none;font-size:9px;font-weight:700;letter-spacing:.05em;color:var(--dim)}
+  .today .c s{display:block;text-decoration:none;font-size:13px;font-weight:700;color:var(--ink);margin-top:3px}
+  .today .c.on u,.today .c.on s{color:var(--acc)}
+</style>
+
+<div class="pane light">
+  <div class="cap">Light</div>
+  <div class="w next">
+    <div class="lbl">NEXT PRAYER</div>
+    <div class="nm">Maghrib</div>
+    <div class="tm">6:18 PM</div>
+    <div class="sb">in 2h 35m &middot; Colombo</div>
+  </div>
+  <div class="w today">
+    <div class="hd"><b>Thursday, 3 Sep</b><i>Colombo</i></div>
+    <hr>
+    <div class="row">
+      <div class="c"><u>FAJR</u><s>4:45 AM</s></div>
+      <div class="c"><u>SUNRISE</u><s>6:03 AM</s></div>
+      <div class="c"><u>DHUHR</u><s>12:11 PM</s></div>
+      <div class="c on"><u>ASR</u><s>3:15 PM</s></div>
+      <div class="c"><u>MAGHRIB</u><s>6:18 PM</s></div>
+      <div class="c"><u>ISHA</u><s>7:28 PM</s></div>
+    </div>
+  </div>
+</div>
+
+<div class="pane dark">
+  <div class="cap">Dark</div>
+  <div class="w next">
+    <div class="lbl">NEXT PRAYER</div>
+    <div class="nm">Maghrib</div>
+    <div class="tm">6:18 PM</div>
+    <div class="sb">in 2h 35m &middot; Colombo</div>
+  </div>
+  <div class="w today">
+    <div class="hd"><b>Thursday, 3 Sep</b><i>Colombo</i></div>
+    <hr>
+    <div class="row">
+      <div class="c"><u>FAJR</u><s>4:45 AM</s></div>
+      <div class="c"><u>SUNRISE</u><s>6:03 AM</s></div>
+      <div class="c"><u>DHUHR</u><s>12:11 PM</s></div>
+      <div class="c on"><u>ASR</u><s>3:15 PM</s></div>
+      <div class="c"><u>MAGHRIB</u><s>6:18 PM</s></div>
+      <div class="c"><u>ISHA</u><s>7:28 PM</s></div>
+    </div>
+  </div>
+</div>

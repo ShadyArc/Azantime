@@ -1,0 +1,12 @@
+node_modules/
+dist/
+toolchain/
+data/pdfs/
+page.html
+test.pdf
+android/keystore.properties
+android/azan-release.jks
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties

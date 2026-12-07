@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Azan Time</string>
+    <string name="title_activity_main">Azan Time</string>
+    <string name="package_name">lk.azantime.clock</string>
+    <string name="custom_url_scheme">lk.azantime.clock</string>
+    <string name="widget_next_desc">The next prayer, its time, and how long is left</string>
+    <string name="widget_today_desc">All six prayer times for today at a glance</string>
+</resources>
