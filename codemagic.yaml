@@ -19,17 +19,31 @@ workflows:
           npm ci
           npm run build
           npx cap sync ios
+      - name: Show iOS project setup
+        script: |
+          xcodebuild -version
+          cat ios/App/CapApp-SPM/Package.swift
+          xcodebuild -list -project ios/App/App.xcodeproj
       - name: Build app (no code signing)
         script: |
-          xcodebuild \
+          set -o pipefail
+          if ! xcodebuild \
             -project ios/App/App.xcodeproj \
             -scheme App \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
+            -skipPackagePluginValidation \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build
+            build > xcodebuild.log 2>&1; then
+            echo "================ XCODE ERRORS ================"
+            grep -E "error:|fatal error|\*\* BUILD FAILED|xcodebuild: error" xcodebuild.log | sort -u | head -60
+            echo "================ LAST 80 LINES ================"
+            tail -80 xcodebuild.log
+            exit 1
+          fi
+          tail -5 xcodebuild.log
       - name: Package IPA
         script: |
           VERSION=$(node -p "require('./package.json').version")
@@ -39,3 +53,4 @@ workflows:
           ls -lh *.ipa
     artifacts:
       - "*.ipa"
+      - xcodebuild.log
