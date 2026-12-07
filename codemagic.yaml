@@ -1,0 +1,41 @@
+workflows:
+  ios-unsigned:
+    name: Azan Time iOS (unsigned IPA)
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      node: 20
+      xcode: latest
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+      cancel_previous_builds: true
+    scripts:
+      - name: Install and build web app
+        script: |
+          npm ci
+          npm run build
+          npx cap sync ios
+      - name: Build app (no code signing)
+        script: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+      - name: Package IPA
+        script: |
+          VERSION=$(node -p "require('./package.json').version")
+          rm -rf Payload && mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry "AzanTime-$VERSION-unsigned.ipa" Payload
+          ls -lh *.ipa
+    artifacts:
+      - "*.ipa"
