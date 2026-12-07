@@ -50,7 +50,11 @@ workflows:
           rm -rf Payload && mkdir Payload
           cp -R build/Build/Products/Release-iphoneos/App.app Payload/
           zip -qry "AzanTime-$VERSION-unsigned.ipa" Payload
-          ls -lh *.ipa
+          # A plain .zip wrapper so iPhone Safari downloads it instead of
+          # showing the "Install" prompt it uses for .ipa links.
+          zip -q "AzanTime-$VERSION-ipa-download.zip" "AzanTime-$VERSION-unsigned.ipa"
+          ls -lh *.ipa *.zip
     artifacts:
       - "*.ipa"
+      - "*-ipa-download.zip"
       - xcodebuild.log
